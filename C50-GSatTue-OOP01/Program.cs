@@ -100,6 +100,11 @@ namespace C50_GSatTue_OOP01
                     shipment.PrintShipment();
 
                 }
+                else
+                {
+                    Console.WriteLine("shipment not added ");
+
+                }
                 
 
 

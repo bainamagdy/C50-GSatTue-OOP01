@@ -20,11 +20,12 @@ namespace C50_GSatTue_OOP01
         private double weight;
         private decimal deliveryFee;
 
+        public DeliveryAddress Destination { get; set; }
+
         /*
          * It should also contain a public property:
          ● Destination (DeliveryAddress)
         */
-        public string DeliveryAdress { get; set; }
 
 
         /*
@@ -100,7 +101,6 @@ namespace C50_GSatTue_OOP01
                 if (value > 0) deliveryFee = value;
             }
         }
-        public DeliveryAddress Destination { get; set; }
         public  double EstimatedCost
         {
             get

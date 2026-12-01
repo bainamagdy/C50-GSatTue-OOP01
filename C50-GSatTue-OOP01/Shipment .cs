@@ -101,7 +101,7 @@ namespace C50_GSatTue_OOP01
             }
         }
         public DeliveryAddress Destination { get; set; }
-        public  double EstimatedCos
+        public  double EstimatedCost
         {
             get
             {
@@ -111,7 +111,7 @@ namespace C50_GSatTue_OOP01
         }
         #endregion
 
-#region Q02.2
+        #region Q02.2
 /*2. Add constructor overloading to Shipment:
      • The first constructor receives only trackingCode.
      • The first constructor uses default values: Description = "Unknown", Weight = 1, DeliveryFee = 50, and a
@@ -140,6 +140,24 @@ namespace C50_GSatTue_OOP01
         }
 
 
+        #endregion
+
+        #region Q02.3
+        /*
+         * 3. Add the following methods to Shipment:
+          • UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0.
+          • PrintShipment(): prints all shipment information, including the estimated cost.
+         */
+
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0) DeliveryFee = newFee;
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"shipment data is TrakingCode: {TrakingCode}, Description: {Description} ,Weight: {Weight}, DeliveryFee: {DeliveryFee},Destination: {Destination},EstimatedCost: {EstimatedCost} ");
+        }
         #endregion
     }
 }

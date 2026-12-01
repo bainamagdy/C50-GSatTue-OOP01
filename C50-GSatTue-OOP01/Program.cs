@@ -28,7 +28,8 @@ namespace C50_GSatTue_OOP01
             #endregion
 
 
-            #region PART02  Q01
+            #region PART02
+            #region Q01
             //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
             //the original did not change.
             DeliveryAddress address1 = new DeliveryAddress("city1", "street1", 1);
@@ -40,10 +41,16 @@ namespace C50_GSatTue_OOP01
             Console.WriteLine($"this copied  address {address2.City} ,{address2.Street} ,{address2.BuildingNumber}");
 
 
+            #endregion
+
+            #region Q02
 
 
 
             #endregion
+
+
+
         }
     }
 }

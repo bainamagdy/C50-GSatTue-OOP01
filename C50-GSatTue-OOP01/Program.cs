@@ -1,4 +1,6 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Security.Cryptography;
+using System.Threading.Channels;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSatTue_OOP01
 {
@@ -22,6 +24,24 @@ namespace C50_GSatTue_OOP01
             // b) How can private fields and public properties improve this design?
             /*Private fields cannot be accessed directly from outside their containing type.
              Public properties provide controlled access to these fields. They can include validation logic and control how the fields are read and modified.*/
+
+            #endregion
+
+
+            #region PART02  Q01
+            //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
+            //the original did not change.
+            DeliveryAddress address1 = new DeliveryAddress("city1", "street1", 1);
+            DeliveryAddress address2 = address1;
+            address2.City = "changedCity";
+            address2.Street = "changedStreet";
+            address2.BuildingNumber = 2;
+            Console.WriteLine($"this is first address {address1.City} ,{address1.Street} ,{address1.BuildingNumber}");
+            Console.WriteLine($"this copied  address {address2.City} ,{address2.Street} ,{address2.BuildingNumber}");
+
+
+
+
 
             #endregion
         }

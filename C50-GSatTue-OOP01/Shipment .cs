@@ -7,6 +7,7 @@ namespace C50_GSatTue_OOP01
 { 
     public struct Shipment
     {
+        #region Q02.1
         /*
          The struct should contain the following private fields:
          ● TrackingCode
@@ -17,7 +18,7 @@ namespace C50_GSatTue_OOP01
         private string trakingCode;
         private string description;
         private double weight;
-        private int deliveryFee;
+        private decimal deliveryFee;
 
         /*
          * It should also contain a public property:
@@ -87,7 +88,7 @@ namespace C50_GSatTue_OOP01
             }
         }
 
-        public int DeliveryFee
+        public decimal DeliveryFee
         {
             get
             {
@@ -104,9 +105,41 @@ namespace C50_GSatTue_OOP01
         {
             get
             {
-                double value = deliveryFee + (weight * 5);
+                double value = (double) deliveryFee + (weight * 5);
                 return value;
             }
         }
+        #endregion
+
+#region Q02.2
+/*2. Add constructor overloading to Shipment:
+     • The first constructor receives only trackingCode.
+     • The first constructor uses default values: Description = "Unknown", Weight = 1, DeliveryFee = 50, and a
+     default destination.
+     • The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
+     • Each constructor must initialize the object with valid data.*/
+
+    public Shipment(string trakingCode)
+        {
+            TrakingCode = trakingCode;
+            Description = "Unknown";
+            Weight = 1;
+            DeliveryFee = 50;
+            Destination = new DeliveryAddress();
+
+        }
+
+        public Shipment(string trakingCode,string description, double weight , decimal deliveryFee ,DeliveryAddress destination)
+        {
+            TrakingCode = trakingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+
+        }
+
+
+        #endregion
     }
 }

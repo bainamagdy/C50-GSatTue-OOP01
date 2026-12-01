@@ -52,6 +52,66 @@ namespace C50_GSatTue_OOP01
             #endregion
 
 
+            #region Q04
+            int counter = 0;
+            DeliveryCenter d1 = new DeliveryCenter();
+            while(counter<3)
+            {
+                Console.WriteLine($"Enter shipment {counter+1} Data");
+                Console.WriteLine("traking Code: ");
+                var trakingCode = Console.ReadLine();
+                Console.WriteLine("description: ");
+                var description = Console.ReadLine();
+                Console.WriteLine("Weight: ");
+                double weight;
+                bool isValid = double.TryParse(Console.ReadLine(),out weight);
+                if (!isValid)
+                {
+                    Console.WriteLine("please enter a valid weight");
+                    break;
+                 };
+                Console.WriteLine("deliveryFee: ");
+                decimal deliveryFee;
+                bool isValid2 = decimal.TryParse(Console.ReadLine(), out deliveryFee);
+                if (!isValid2)
+                {
+                    Console.WriteLine("please enter a valid deliveryFee");
+                    break;
+                }
+                ;
+                Console.WriteLine("City: ");
+                var city = Console.ReadLine();
+                Console.WriteLine("street: ");
+                var street = Console.ReadLine();
+                Console.WriteLine("buildingNumber: ");
+                int buildingNumber;
+                bool isValid3=int.TryParse( Console.ReadLine(),out buildingNumber);
+               
+                if(!isValid3)
+                {
+                    Console.WriteLine("please enter a valid building number");
+                    break;
+                }
+                DeliveryAddress address = new DeliveryAddress(city, street, buildingNumber);
+                Shipment shipment = new Shipment(trakingCode, description, weight, deliveryFee, address);
+                if(d1.AddShipment(shipment))
+                {
+                    counter++;
+                    shipment.PrintShipment();
+
+                }
+                
+
+
+
+            }
+
+            
+
+
+            #endregion
+
+
 
         }
     }

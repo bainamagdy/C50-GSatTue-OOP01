@@ -156,7 +156,11 @@ namespace C50_GSatTue_OOP01
 
         public void PrintShipment()
         {
-            Console.WriteLine($"shipment data is TrakingCode: {TrakingCode}, Description: {Description} ,Weight: {Weight}, DeliveryFee: {DeliveryFee},Destination: {Destination},EstimatedCost: {EstimatedCost} ");
+            Console.WriteLine($"shipment data is TrakingCode: {TrakingCode}" +
+                $"\nDescription: {Description} " +
+                $"\nWeight: {Weight}, DeliveryFee: {DeliveryFee}" +
+                $"\nDestination: {Destination.City} {Destination.Street} {Destination.BuildingNumber}" +
+                $"\nEstimatedCost: {EstimatedCost} ");
         }
         #endregion
     }

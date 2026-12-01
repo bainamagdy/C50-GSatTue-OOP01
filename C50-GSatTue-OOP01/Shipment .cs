@@ -119,18 +119,16 @@ namespace C50_GSatTue_OOP01
      • The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
      • Each constructor must initialize the object with valid data.*/
 
-    public Shipment(string trakingCode)
+    public Shipment(string trakingCode): this(trakingCode, "Unknown", 1, 50m, default)
         {
-            TrakingCode = trakingCode;
-            Description = "Unknown";
-            Weight = 1;
-            DeliveryFee = 50;
-            Destination = new DeliveryAddress();
+         
 
         }
 
         public Shipment(string trakingCode,string description, double weight , decimal deliveryFee ,DeliveryAddress destination)
         {
+            if (string.IsNullOrEmpty(trakingCode) || string.IsNullOrEmpty(description)) throw new ArgumentException();
+            if (weight <= 0 || deliveryFee <= 0) throw new ArgumentOutOfRangeException();
             TrakingCode = trakingCode;
             Description = description;
             Weight = weight;
@@ -159,7 +157,7 @@ namespace C50_GSatTue_OOP01
             Console.WriteLine($"shipment data is TrakingCode: {TrakingCode}" +
                 $"\nDescription: {Description} " +
                 $"\nWeight: {Weight}, DeliveryFee: {DeliveryFee}" +
-                $"\nDestination: {Destination.City} {Destination.Street} {Destination.BuildingNumber}" +
+                $"\nDestination: {Destination.GetFullAddress()}" +
                 $"\nEstimatedCost: {EstimatedCost} ");
         }
         #endregion
